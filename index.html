@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园盾 - 大学生金融防诈骗指南</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007AFF;
+            --secondary-color: #5856D6;
+            --background-color: #F5F5F7;
+            --card-color: #FFFFFF;
+            --text-primary: #1D1D1F;
+            --text-secondary: #86868B;
+            --border-color: #D2D2D7;
+            --success-color: #34C759;
+            --warning-color: #FF9500;
+            --danger-color: #FF3B30;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 主内容区域 */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background-color: var(--primary-color);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* 滚动案例区域 */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .stories-container {
+            overflow: hidden;
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+        }
+
+        .stories-wrapper {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-350px * 6 - var(--spacing-md) * 5)); }
+        }
+
+        .story-card {
+            flex: 0 0 350px;
+            background-color: var(--card-color);
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow);
+        }
+
+        .story-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .story-type-1 { background-color: rgba(255, 149, 0, 0.1); color: var(--warning-color); }
+        .story-type-2 { background-color: rgba(0, 122, 255, 0.1); color: var(--primary-color); }
+        .story-type-3 { background-color: rgba(52, 199, 89, 0.1); color: var(--success-color); }
+        .story-type-4 { background-color: rgba(255, 59, 48, 0.1); color: var(--danger-color); }
+        .story-type-5 { background-color: rgba(88, 86, 214, 0.1); color: var(--secondary-color); }
+
+        .story-content {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.6;
+        }
+
+        .story-result {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--danger-color);
+            font-weight: 500;
+        }
+
+        /* 诈骗类型百科 */
+        .fraud-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .fraud-card {
+            background-color: var(--card-color);
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .fraud-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fraud-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .fraud-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .fraud-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .fraud-desc {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .fraud-details {
+            border-top: 1px solid var(--border-color);
+            padding-top: var(--spacing-md);
+        }
+
+        .detail-item {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .detail-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* 工具与资源区域 */
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .tool-card {
+            background-color: var(--card-color);
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tool-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background-color: rgba(0, 122, 255, 0.1);
+            color: var(--primary-color);
+        }
+
+        .tool-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .tool-desc {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* 问卷模态窗口 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--card-color);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .close-modal:hover {
+            background-color: var(--background-color);
+        }
+
+        .question-item {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .option {
+            padding: 10px 18px;
+            background-color: var(--background-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .option:hover {
+            background-color: var(--border-color);
+        }
+
+        .option.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--border-color);
+            border-radius: 3px;
+            margin-bottom: var(--spacing-lg);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            text-align: right;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--card-color);
+            padding: var(--spacing-xl) 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .stories-wrapper {
+                animation: scroll 40s linear infinite;
+            }
+            
+            .fraud-types, .tools-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: var(--spacing-md);
+            }
+            
+            .option {
+                min-width: 100px;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">校</div>
+                    <span>校园盾</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#stories">真实案例</a>
+                    <a href="#fraud">诈骗百科</a>
+                    <a href="#tools">安全工具</a>
+                    <a href="#" id="open-quiz">风险自检</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <h1 class="fade-in">校园金融防诈骗指南</h1>
+            <p class="fade-in">为大学生提供全面的金融防诈骗知识、真实案例分析与安全自检工具，保护您的财产安全。</p>
+            <button id="open-quiz-btn" class="cta-button fade-in">
+                <span>开始安全风险评估</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </section>
+
+        <!-- 滚动案例区域 -->
+        <section id="stories">
+            <h2 class="section-title fade-in">真实受骗案例（匿名化处理）</h2>
+            <div class="stories-container">
+                <div class="stories-wrapper">
+                    <!-- 案例1 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-1">虚假购物诈骗</div>
+                        <div class="story-content">
+                            某大学生点击"免费领取"游戏皮肤链接，被诱导下载会议APP，对方以"账户异常需解冻"为由，诱导其多次转账，共损失12,800元。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：12,800元</span>
+                        </div>
+                    </div>
+                    <!-- 案例2 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-2">冒充客服诈骗</div>
+                        <div class="story-content">
+                            学生接到自称"支付宝客服"的电话，称其账户存在风险，需配合"资金清查"。在对方诱导下开启屏幕共享并操作转账，被骗5,600元。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：5,600元</span>
+                        </div>
+                    </div>
+                    <!-- 案例3 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-3">网络刷单诈骗</div>
+                        <div class="story-content">
+                            学生通过微信群找到"线上批改作业"兼职，前期获得小额返利后，投入8,000元做"联单任务"，随后对方以"任务超时"为由拒绝返款。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：8,000元</span>
+                        </div>
+                    </div>
+                    <!-- 案例4 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-4">培训贷诈骗</div>
+                        <div class="story-content">
+                            学生被"高薪兼职"吸引，参加所谓的"岗前培训"，被诱导办理贷款支付培训费。培训质量低劣，承诺的兼职机会并未兑现，背负贷款债务。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：9,800元</span>
+                        </div>
+                    </div>
+                    <!-- 案例5 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-5">虚假贷款诈骗</div>
+                        <div class="story-content">
+                            学生因急需用钱，在非正规平台申请贷款，被以"保证金"、"解冻费"等名义骗取5,000元，最终未获得任何贷款。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：5,000元</span>
+                        </div>
+                    </div>
+                    <!-- 案例6 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-1">杀猪盘诈骗</div>
+                        <div class="story-content">
+                            学生在社交平台认识"投顾老师"，被诱导投资虚拟货币平台，初期小赚后加大投入，最终平台无法提现，损失35,000元。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：35,000元</span>
+                        </div>
+                    </div>
+                    <!-- 重复卡片以实现无缝滚动 -->
+                    <div class="story-card">
+                        <div class="story-type story-type-1">虚假购物诈骗</div>
+                        <div class="story-content">
+                            某大学生点击"免费领取"游戏皮肤链接，被诱导下载会议APP，对方以"账户异常需解冻"为由，诱导其多次转账，共损失12,800元。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：12,800元</span>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-type story-type-2">冒充客服诈骗</div>
+                        <div class="story-content">
+                            学生接到自称"支付宝客服"的电话，称其账户存在风险，需配合"资金清查"。在对方诱导下开启屏幕共享并操作转账，被骗5,600元。
+                        </div>
+                        <div class="story-result">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>损失金额：5,600元</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 诈骗类型百科 -->
+        <section id="fraud">
+            <h2 class="section-title fade-in">诈骗类型百科</h2>
+            <div class="fraud-types">
+                <!-- 网络刷单诈骗 -->
+                <div class="fraud-card fade-in">
+                    <div class="fraud-header">
+                        <div class="fraud-icon" style="background-color: rgba(0, 122, 255, 0.1); color: var(--primary-color);">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="fraud-title">网络刷单诈骗</div>
+                    </div>
+                    <div class="fraud-desc">
+                        以"轻松兼职、日赚百元"为诱饵，诱导受害者参与虚假交易刷单，先小额返利获取信任，后以"联单任务"等名义骗取大额资金。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-code-branch"></i>
+                                <span>套路拆解</span>
+                            </div>
+                            <div class="detail-content">发布兼职广告 → 小额返利获取信任 → 提出大额联单任务 → 以各种理由拒绝返款</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>常见话术</span>
+                            </div>
+                            <div class="detail-content">"急招线上批改作业兼职"、"发一条短信一块钱，日赚150元"、"完成这个联单任务才能提现"</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>识别技巧</span>
+                            </div>
+                            <div class="detail-content">牢记"所有刷单都是诈骗"；警惕要求下载特定APP或屏幕共享的"兼职"；拒绝任何形式的垫资刷单</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 虚假贷款诈骗 -->
+                <div class="fraud-card fade-in">
+                    <div class="fraud-header">
+                        <div class="fraud-icon" style="background-color: rgba(255, 149, 0, 0.1); color: var(--warning-color);">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="fraud-title">虚假贷款诈骗</div>
+                    </div>
+                    <div class="fraud-desc">
+                        以"无抵押、低利率、秒到账"为诱饵，诱导急需用钱者下载虚假贷款APP，然后以"手续费、保证金、解冻费"等名义要求转账。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-code-branch"></i>
+                                <span>套路拆解</span>
+                            </div>
+                            <div class="detail-content">发布无抵押贷款广告 → 以手续费、保证金等要求转账 → 拉黑消失</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>常见话术</span>
+                            </div>
+                            <div class="detail-content">"银行卡号填写错误导致资金被冻结，需支付解冻费"、"您的信用评分不足，需缴纳保证金"</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>识别技巧</span>
+                            </div>
+                            <div class="detail-content">正规贷款在放款前不收取任何费用；不轻信"无息"、"急速放款"宣传；通过官方渠道核实贷款平台真实性</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 冒充客服诈骗 -->
+                <div class="fraud-card fade-in">
+                    <div class="fraud-header">
+                        <div class="fraud-icon" style="background-color: rgba(52, 199, 89, 0.1); color: var(--success-color);">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="fraud-title">冒充客服诈骗</div>
+                    </div>
+                    <div class="fraud-desc">
+                        冒充电商平台、物流公司或金融平台客服，以"商品质量问题"、"快递丢失"或"账户异常"为由，诱导受害者进行退款或资金清算操作。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-code-branch"></i>
+                                <span>套路拆解</span>
+                            </div>
+                            <div class="detail-content">谎称商品/物流有问题 → 引导至虚假平台操作 → 窃取信息或诱导转账</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>常见话术</span>
+                            </div>
+                            <div class="detail-content">"你的快递在运输中丢失，现为您办理赔偿"、"您的学生贷账户异常，需注销否则影响征信"</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>识别技巧</span>
+                            </div>
+                            <div class="detail-content">通过官方渠道核实物流和订单信息；不点击陌生链接，不共享屏幕；警惕要求转账到个人账户的"客服"</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 杀猪盘诈骗（新增） -->
+                <div class="fraud-card fade-in">
+                    <div class="fraud-header">
+                        <div class="fraud-icon" style="background-color: rgba(255, 59, 48, 0.1); color: var(--danger-color);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="fraud-title">杀猪盘诈骗</div>
+                    </div>
+                    <div class="fraud-desc">
+                        通过网络交友建立感情关系，获取信任后诱导受害者参与虚假投资或赌博，最终骗取大额资金。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-code-branch"></i>
+                                <span>套路拆解</span>
+                            </div>
+                            <div class="detail-content">社交平台建立联系 → 培养感情取得信任 → 诱导投资/赌博平台 → 无法提现</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>常见话术</span>
+                            </div>
+                            <div class="detail-content">"我发现了一个投资漏洞，稳赚不赔"、"帮我操作一下我的账户，你看看收益多高"</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>识别技巧</span>
+                            </div>
+                            <div class="detail-content">对短时间内过度热情的网友保持警惕；绝不向陌生投资平台转账；不轻信"内幕消息"、"稳赚不赔"</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 培训贷诈骗（新增） -->
+                <div class="fraud-card fade-in">
+                    <div class="fraud-header">
+                        <div class="fraud-icon" style="background-color: rgba(88, 86, 214, 0.1); color: var(--secondary-color);">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="fraud-title">培训贷诈骗</div>
+                    </div>
+                    <div class="fraud-desc">
+                        以"高薪就业"为诱饵，诱导学生贷款参加高价培训课程，课程质量低劣，承诺的就业机会无法兑现，使学生背负债务。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-code-branch"></i>
+                                <span>套路拆解</span>
+                            </div>
+                            <div class="detail-content">发布高薪就业广告 → 诱导参加付费培训 → 办理贷款支付学费 → 承诺落空背负债务</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>常见话术</span>
+                            </div>
+                            <div class="detail-content">"学完保证月薪过万"、"我们可以帮你办理免息贷款支付学费"、"名额有限，今天签约有优惠"</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>识别技巧</span>
+                            </div>
+                            <div class="detail-content">警惕"先就业后付款"、"培训贷"模式；核实培训机构资质；不轻信"包就业"承诺</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 游戏账号交易诈骗（新增） -->
+                <div class="fraud-card fade-in">
+                    <div class="fraud-header">
+                        <div class="fraud-icon" style="background-color: rgba(0, 122, 255, 0.1); color: var(--primary-color);">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="fraud-title">游戏账号交易诈骗</div>
+                    </div>
+                    <div class="fraud-desc">
+                        在游戏账号、装备交易中，以"保证金"、"解冻费"等名义骗取玩家钱财，或诱导玩家登录虚假交易平台窃取账号。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-code-branch"></i>
+                                <span>套路拆解</span>
+                            </div>
+                            <div class="detail-content">发布低价游戏物品广告 → 诱导到非官方平台交易 → 以各种理由要求支付额外费用</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-comment-dots"></i>
+                                <span>常见话术</span>
+                            </div>
+                            <div class="detail-content">"账号被冻结了，需要支付解冻金"、"需要先付保证金才能交易"、"平台检测到异常，需要充值验证"</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>识别技巧</span>
+                            </div>
+                            <div class="detail-content">使用官方交易平台；不轻信远低于市场价的物品；不向陌生人支付"保证金"、"解冻费"等</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工具与资源区域 -->
+        <section id="tools">
+            <h2 class="section-title fade-in">安全工具与资源</h2>
+            <div class="tools-container">
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="tool-title">官方反诈资源</div>
+                    </div>
+                    <div class="tool-desc">
+                        国家反诈中心提供的官方防诈工具，保护您的财产安全。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>国家反诈中心APP</span>
+                            </div>
+                            <div class="detail-content">具备诈骗预警、快速举报、风险查询等功能，可有效防范电信网络诈骗</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>96110预警劝阻专线</span>
+                            </div>
+                            <div class="detail-content">公安部门反诈预警专用号码，接到此电话说明您可能正在遭遇诈骗</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-sms"></i>
+                                <span>12381涉诈预警劝阻短信</span>
+                            </div>
+                            <div class="detail-content">工信部与公安部联合推出的预警短信，收到后请提高警惕</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>紧急应对建议</span>
+                            </div>
+                            <div class="detail-content">如已转账：立即拨打110；保存聊天记录、转账凭证；前往就近派出所报案</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="tool-title">防诈骗知识库</div>
+                    </div>
+                    <div class="tool-desc">
+                        了解更多防诈骗知识与技巧，提升安全意识。
+                    </div>
+                    <div class="fraud-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-check-circle"></i>
+                                <span>三不原则</span>
+                            </div>
+                            <div class="detail-content">不点不明链接、不加陌生好友、不说验证码密码</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-ban"></i>
+                                <span>两立即铁律</span>
+                            </div>
+                            <div class="detail-content">遇恐吓立即关屏幕、被威胁立即喊家长或报警</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-user-secret"></i>
+                                <span>个人信息保护</span>
+                            </div>
+                            <div class="detail-content">不随意泄露身份证号、银行卡号、手机验证码等敏感信息</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-search"></i>
+                                <span>核实渠道</span>
+                            </div>
+                            <div class="detail-content">遇到可疑情况，通过官方客服电话、官方网站等渠道核实信息</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 问卷模态窗口 -->
+    <div class="modal-overlay" id="quiz-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">个人信息安全风险评估</div>
+                <button class="close-modal" id="close-quiz">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="progress-text">完成进度: <span id="progress-percent">0</span>% (已答 <span id="answered-count">0</span>/10 题)</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <form id="risk-assessment-form">
+                <!-- 问题1 -->
+                <div class="question-item" id="q1">
+                    <div class="question-text">1. 您是否曾出租、出借或出售自己的电话卡、银行卡或支付账户？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="1">是</div>
+                        <div class="option" data-risk="low" data-question="1">否</div>
+                        <div class="option" data-risk="medium" data-question="1">不确定</div>
+                    </div>
+                </div>
+                
+                <!-- 问题2 -->
+                <div class="question-item" id="q2">
+                    <div class="question-text">2. 您是否点击过陌生链接或扫描过来源不明的二维码？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="2">经常</div>
+                        <div class="option" data-risk="medium" data-question="2">偶尔</div>
+                        <div class="option" data-risk="low" data-question="2">从不</div>
+                    </div>
+                </div>
+                
+                <!-- 问题3 -->
+                <div class="question-item" id="q3">
+                    <div class="question-text">3. 您是否曾向陌生人透露过短信验证码、支付密码或身份证照片？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="3">是</div>
+                        <div class="option" data-risk="low" data-question="3">否</div>
+                        <div class="option" data-risk="medium" data-question="3">记不清</div>
+                    </div>
+                </div>
+                
+                <!-- 问题4 -->
+                <div class="question-item" id="q4">
+                    <div class="question-text">4. 您是否在公共Wi-Fi环境下进行过支付、转账等敏感操作？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="4">经常</div>
+                        <div class="option" data-risk="medium" data-question="4">偶尔</div>
+                        <div class="option" data-risk="low" data-question="4">从不</div>
+                    </div>
+                </div>
+                
+                <!-- 问题5 -->
+                <div class="question-item" id="q5">
+                    <div class="question-text">5. 您是否使用相同或简单的密码用于多个网站或APP？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="5">是，大部分相同</div>
+                        <div class="option" data-risk="medium" data-question="5">部分相同</div>
+                        <div class="option" data-risk="low" data-question="5">每个都不同</div>
+                    </div>
+                </div>
+                
+                <!-- 问题6 -->
+                <div class="question-item" id="q6">
+                    <div class="question-text">6. 当收到"中奖"、"退款"或"账户异常"等信息时，您会怎么做？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="6">立即点击链接查看</div>
+                        <div class="option" data-risk="medium" data-question="6">有些怀疑但会查看</div>
+                        <div class="option" data-risk="low" data-question="6">先通过官方渠道核实</div>
+                    </div>
+                </div>
+                
+                <!-- 问题7 -->
+                <div class="question-item" id="q7">
+                    <div class="question-text">7. 您是否参加过"刷单"、"点赞"等网络兼职活动？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="7">参加过</div>
+                        <div class="option" data-risk="medium" data-question="7">考虑过但没参加</div>
+                        <div class="option" data-risk="low" data-question="7">从未参加过</div>
+                    </div>
+                </div>
+                
+                <!-- 问题8 -->
+                <div class="question-item" id="q8">
+                    <div class="question-text">8. 您是否曾在非官方平台申请过贷款？</div>
+                    <div class="options">
+                        <div class="option" data-risk="high" data-question="8">是</div>
+                        <div class="option" data-risk="medium" data-question="8">了解过但没申请</div>
+                        <div class="option" data-risk="low" data-question="8">从未了解或申请</div>
+                    </div>
+                </div>
+                
+                <!-- 问题9 -->
+                <div class="question-item" id="q9">
+                    <div class="question-text">9. 您是否安装并使用了国家反诈中心APP？</div>
+                    <div class="options">
+                        <div class="option" data-risk="low" data-question="9">已安装并使用</div>
+                        <div class="option" data-risk="medium" data-question="9">安装了但很少用</div>
+                        <div class="option" data-risk="high" data-question="9">没有安装</div>
+                    </div>
+                </div>
+                
+                <!-- 问题10 -->
+                <div class="question-item" id="q10">
+                    <div class="question-text">10. 您是否了解96110反诈预警劝阻专线？</div>
+                    <div class="options">
+                        <div class="option" data-risk="low" data-question="10">了解并知道用途</div>
+                        <div class="option" data-risk="medium" data-question="10">听说过但不清楚</div>
+                        <div class="option" data-risk="high" data-question="10">完全不知道</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-lg);">
+                    <button type="button" id="submit-quiz" class="cta-button" style="flex: 2;">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>提交评估</span>
+                    </button>
+                    <button type="button" id="reset-quiz" class="cta-button" style="flex: 1; background-color: var(--text-secondary);">
+                        <i class="fas fa-redo"></i>
+                        <span>重新开始</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">校园盾</div>
+                <div class="footer-links">
+                    <a href="#stories">真实案例</a>
+                    <a href="#fraud">诈骗百科</a>
+                    <a href="#tools">安全工具</a>
+                    <a href="#" id="footer-open-quiz">风险自检</a>
+                </div>
+                <div class="copyright">
+                    <p>© 2023 校园盾 - 大学生金融防诈骗宣传平台 | 数据来源：国家反诈中心、公安部刑侦局</p>
+                    <p style="margin-top: 8px;">本网站内容仅供参考，不构成法律建议。如遇诈骗请立即拨打110报警。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 问卷状态管理
+            const quizState = {
+                answers: {},
+                answeredCount: 0,
+                totalQuestions: 10
+            };
+            
+            // 打开问卷模态窗口
+            function openQuizModal() {
+                document.getElementById('quiz-modal').classList.add('active');
+                document.body.style.overflow = 'hidden'; // 防止背景滚动
+                updateProgress();
+            }
+            
+            // 关闭问卷模态窗口
+            function closeQuizModal() {
+                document.getElementById('quiz-modal').classList.remove('active');
+                document.body.style.overflow = 'auto'; // 恢复背景滚动
+            }
+            
+            // 更新进度条
+            function updateProgress() {
+                quizState.answeredCount = Object.keys(quizState.answers).length;
+                const percent = (quizState.answeredCount / quizState.totalQuestions) * 100;
+                
+                document.getElementById('progress-percent').textContent = Math.round(percent);
+                document.getElementById('answered-count').textContent = quizState.answeredCount;
+                document.getElementById('progress-fill').style.width = percent + '%';
+            }
+            
+            // 打开问卷的按钮事件
+            document.getElementById('open-quiz-btn').addEventListener('click', openQuizModal);
+            document.getElementById('open-quiz').addEventListener('click', function(e) {
+                e.preventDefault();
+                openQuizModal();
+            });
+            document.getElementById('footer-open-quiz').addEventListener('click', function(e) {
+                e.preventDefault();
+                openQuizModal();
+            });
+            
+            // 关闭问卷的按钮事件
+            document.getElementById('close-quiz').addEventListener('click', closeQuizModal);
+            
+            // 点击模态窗口背景关闭
+            document.getElementById('quiz-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeQuizModal();
+                }
+            });
+            
+            // 问卷选项点击事件
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionNum = this.getAttribute('data-question');
+                    const riskLevel = this.getAttribute('data-risk');
+                    
+                    // 移除同一问题中其他选项的选中状态
+                    const parent = this.parentElement;
+                    const siblings = parent.querySelectorAll('.option');
+                    siblings.forEach(sib => sib.classList.remove('selected'));
+                    
+                    // 选中当前选项
+                    this.classList.add('selected');
+                    
+                    // 保存答案
+                    quizState.answers[questionNum] = {
+                        risk: riskLevel,
+                        text: this.textContent
+                    };
+                    
+                    updateProgress();
+                });
+            });
+            
+            // 提交问卷
+            document.getElementById('submit-quiz').addEventListener('click', function() {
+                if (quizState.answeredCount < quizState.totalQuestions) {
+                    alert(`请完成所有问题后再提交！您还有${quizState.totalQuestions - quizState.answeredCount}题未完成。`);
+                    return;
+                }
+                
+                // 计算风险等级
+                let highRiskCount = 0;
+                let mediumRiskCount = 0;
+                let lowRiskCount = 0;
+                
+                for (const question in quizState.answers) {
+                    const answer = quizState.answers[question];
+                    if (answer.risk === 'high') highRiskCount++;
+                    else if (answer.risk === 'medium') mediumRiskCount++;
+                    else lowRiskCount++;
+                }
+                
+                // 确定风险等级
+                let riskLevel, message, color;
+                if (highRiskCount >= 4) {
+                    riskLevel = '高风险';
+                    message = '您的个人信息安全存在较高风险，建议立即采取以下措施：\n1. 立即安装国家反诈中心APP\n2. 修改所有重要账户密码\n3. 不点击任何陌生链接\n4. 不向任何人透露验证码\n5. 定期检查账户安全';
+                    color = '#FF3B30';
+                } else if (highRiskCount >= 2 || mediumRiskCount >= 4) {
+                    riskLevel = '中风险';
+                    message = '您的个人信息安全存在一定风险，建议提高警惕：\n1. 安装国家反诈中心APP\n2. 谨慎对待陌生来电和短信\n3. 为不同账户设置不同密码\n4. 开启支付验证功能\n5. 学习更多防诈骗知识';
+                    color = '#FF9500';
+                } else {
+                    riskLevel = '低风险';
+                    message = '您的个人信息安全意识较强，请继续保持：\n1. 定期检查账户安全\n2. 关注最新诈骗手法\n3. 提醒身边同学防范诈骗\n4. 保持密码复杂性\n5. 只在安全网络下进行支付操作';
+                    color = '#34C759';
+                }
+                
+                // 显示结果
+                const resultMessage = `个人信息安全风险评估结果：${riskLevel}\n\n评估详情：\n高风险答案：${highRiskCount}个\n中风险答案：${mediumRiskCount}个\n低风险答案：${lowRiskCount}个\n\n${message}`;
+                
+                alert(resultMessage);
+                
+                // 改变按钮样式显示结果
+                const submitBtn = document.getElementById('submit-quiz');
+                submitBtn.innerHTML = `<i class="fas fa-check"></i><span>评估完成：${riskLevel}</span>`;
+                submitBtn.style.backgroundColor = color;
+                
+                // 3秒后关闭模态窗口
+                setTimeout(() => {
+                    closeQuizModal();
+                    // 重置按钮状态
+                    setTimeout(() => {
+                        submitBtn.innerHTML = `<i class="fas fa-chart-pie"></i><span>提交评估</span>`;
+                        submitBtn.style.backgroundColor = '';
+                    }, 500);
+                }, 3000);
+            });
+            
+            // 重置问卷
+            document.getElementById('reset-quiz').addEventListener('click', function() {
+                // 清除所有选中状态
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // 重置状态
+                quizState.answers = {};
+                quizState.answeredCount = 0;
+                
+                // 重置按钮
+                const submitBtn = document.getElementById('submit-quiz');
+                submitBtn.innerHTML = `<i class="fas fa-chart-pie"></i><span>提交评估</span>`;
+                submitBtn.style.backgroundColor = '';
+                
+                updateProgress();
+            });
+            
+            // 滚动动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // 观察所有需要动画的元素
+            document.querySelectorAll('.section-title, .fraud-card, .tool-card').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // 平滑滚动导航
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#' || targetId === '#quiz-modal') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
